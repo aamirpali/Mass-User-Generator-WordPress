@@ -11,18 +11,22 @@ function enqueue_mass_user_admin_styles($hook) {
     }
 
     wp_enqueue_style(
-        'mass-user-generator-css', 
-        plugin_dir_url(dirname(__FILE__)) . 'style.css', 
-        array(), 
-        '1.1'
+        'mass-user-generator-css',
+        plugin_dir_url(dirname(__FILE__)) . 'style.css',
+        array(),
+        '1.2'
     );
 }
 add_action('admin_enqueue_scripts', 'enqueue_mass_user_admin_styles');
 
-// Dynamically injected Analytics
+// Optional Analytics, limited to this plugin's admin page only.
 function add_analytics_code() {
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (!$screen || $screen->id !== 'toplevel_page_user-generator') {
+        return;
+    }
+
     $ga_id = get_option('mug_ga_tracking_id', '');
-    
     if (empty($ga_id)) {
         return;
     }
@@ -37,4 +41,4 @@ function add_analytics_code() {
     </script>
     <?php
 }
-add_action('wp_footer', 'add_analytics_code');
+add_action('admin_footer', 'add_analytics_code');
