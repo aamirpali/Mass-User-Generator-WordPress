@@ -10,7 +10,7 @@ Requires at least: 5.5
 
 Tested up to: 6.3.2
 
-Stable tag: 1.0
+Stable tag: 1.2
 
 License: GPLv2 or later
 
@@ -28,7 +28,6 @@ The Mass User Generator plugin allows you to generate multiple user accounts wit
 - Specify the number of users to generate (from 5 to 5000).
 - Usernames and names are randomly generated to simulate genuine users.
 - User bios are generated with random adjectives and hobbies.
-- Utilizes Bootstrap for a clean and responsive form interface.
 
 == Installation ==
 
@@ -64,10 +63,20 @@ Usernames and names are randomly generated to simulate genuine user accounts.
 
 == Changelog ==
 
+= 1.2 =
+* Server-side cap of 5000 users and removal of the unbounded time limit.
+* Password is no longer sanitized; gender and role are validated.
+* Username collisions are retried instead of failing.
+* Google Analytics loads only on the plugin admin page.
+* Removed the unused Bootstrap claim.
+
 = 1.0 =
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.2 =
+* Recommended update: security and stability fixes.
 
 = 1.0 =
 This is the initial release of the Mass User Generator plugin.
